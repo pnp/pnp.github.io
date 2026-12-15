@@ -1,22 +1,34 @@
 <footer class="footer">
     <div class="footer-cnt">
-        <ul class="footer-menu">
-            {{ range sort .Site.Params.social "weight" }}
-            <li class="card-iconbar-item">
-                <a class="card-iconbar-link" href="{{ .url | safeURL }}" aria-label="{{ .name }}" {{ with .rel }}rel="{{ . }}"{{ end }} {{ with .target }}target="{{ . }}"{{ end }} {{ with .type }}type="{{ . }}"{{ end }}>
-                    {{ if .icon }}
-                    {{ partial "pnpstyles/atoms-icon" (dict "iconName" .icon "ariaHidden" true "title" .name) }}
-                    {{ else }}{{ .name }}{{ end }}
-                </a>
-            </li>
-            {{ end }}
-        </ul>
-        <nav class="footer-links" aria-label="More community resources">
-            <a href="{{ .Site.Data.blog.blogURL }}">Community blog</a>
-            {{ with .Site.Home.OutputFormats.Get "LLMS" }}<a href="{{ .RelPermalink }}">Resource index</a>{{ end }}
+        <nav class="footer-social" aria-label="Community social channels">
+            <p class="footer-label">Stay connected</p>
+            <ul class="footer-menu">
+                {{ range sort .Site.Params.social "weight" }}
+                <li>
+                    <a class="footer-social-link" href="{{ .url | safeURL }}" aria-label="{{ .name }}" title="{{ .name }}" {{ with .rel }}rel="{{ . }}"{{ end }} {{ with .target }}target="{{ . }}"{{ end }} {{ with .type }}type="{{ . }}"{{ end }}>
+                        {{ if .icon }}
+                        <svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false">
+                            <use href="{{ "images/social-icons.svg" | relURL }}#{{ .icon }}"></use>
+                        </svg>
+                        {{ else }}{{ .name }}{{ end }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </nav>
+        <nav class="footer-resources" aria-label="More community resources">
+            <p class="footer-label">Explore more</p>
+            <div class="footer-links">
+                <a href="{{ .Site.Data.blog.blogURL }}">Community blog</a>
+                {{ with .Site.Home.OutputFormats.Get "LLMS" }}<a href="{{ .RelPermalink }}">Resource index</a>{{ end }}
+            </div>
         </nav>
         <div class="comic">
-            <img src="{{ "images/parker-was-here.svg" | absURL }}" alt="Parker was here" class="parker" loading="lazy">
+            {{/* Adapt only the lettering; keep Parker's original colors and shading. */}}
+            {{ $parkerSource := readFile "themes/pnp-hugo-theme/static/images/parker-was-here.svg" }}
+            {{ $parkerDark := resources.FromString "images/parker-was-here-dark.svg" (replace $parkerSource "fill:#231f20" "fill:#d1d8e4") | fingerprint }}
+            <img src="{{ "images/parker-was-here.svg" | relURL }}" alt="Parker was here" class="parker parker-light" width="915" height="244" loading="lazy" decoding="async">
+            <img src="{{ $parkerDark.RelPermalink }}" alt="Parker was here" class="parker parker-dark" width="915" height="244" loading="lazy" decoding="async">
         </div>
     </div>
 </footer>

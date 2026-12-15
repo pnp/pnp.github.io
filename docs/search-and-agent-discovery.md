@@ -32,6 +32,8 @@ Production retains the existing open crawl policy, including search crawlers. No
 
 `assets/images/community-social.png` is the 1200-by-630 sharing preview. Refresh it when the hero presentation materially changes. Generated image caches under `resources/_gen/images` are not committed.
 
+Footer social marks use the site-owned `static/images/social-icons.svg` sprite, with normalized bounds and inherited theme colors. Keep each configured social icon's symbol in this sprite. The footer generates a dark variant of the theme's "Parker was here" artwork by changing only its lettering; preserve the character's original colors when updating the source artwork.
+
 `assets/images/badge-contributor.png` is the supplied contributor-badge source. The recognition promo serves responsive, reduced-size PNGs and links to participation guidance and recognition criteria without promising automatic awards.
 
 Resource screenshots under `assets/images/samples`, `guidance`, `sdks`, `tools`, `extensions`, and `forums` use one responsive preview partial. A shared clockwise CSS angle and close crop match the existing Forums previews while keeping card text, human portraits, and badge art undistorted. The crop is intentional and remains static for reduced-motion users; older Forums artwork directly under `static/images` already contains its angle and is not transformed again.

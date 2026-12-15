@@ -99,10 +99,10 @@ weight = 1
 url = "https://github.com/PnP"
 
 [[params.social]]
-name = "Twitter"
-icon = "icon-twitter"
+name = "X"
+icon = "icon-x"
 weight = 2
-url = "https://twitter.com/m365pnp"
+url = "https://x.com/m365pnp"
 
 [[params.social]]
 name = "Facebook"

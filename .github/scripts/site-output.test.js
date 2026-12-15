@@ -183,6 +183,65 @@ test('Parker favicon, touch and app icons have the declared dimensions and publi
     manifest.icons.forEach(icon => assert.equal(pngSize(asset(icon.src)), icon.sizes));
 });
 
+test('footer social links have accessible names and complete theme-neutral SVG marks', async () => {
+    const document = await parse('index.html');
+    const navigation = document.querySelector('footer nav[aria-label="Community social channels"]');
+    const links = navigation.querySelectorAll('a');
+    assert.deepEqual(links.map(link => [
+        attribute(link, 'aria-label'),
+        attribute(link, 'href')
+    ]), [
+        ['GitHub', 'https://github.com/PnP'],
+        ['X', 'https://x.com/m365pnp'],
+        ['Facebook', 'https://www.facebook.com/M365Dev/'],
+        ['LinkedIn', 'https://www.linkedin.com/company/m365pnp'],
+        ['Microsoft Community Learning on YouTube', 'https://aka.ms/community/youtube'],
+        ['Discord', 'https://discord.gg/YtYrav2VGW']
+    ]);
+    const parser = new XMLParser({ ignoreAttributes: false });
+    const icons = Array.from(
+        read('index.html').matchAll(/<svg class="footer-social-icon"[\s\S]*?<\/svg>/g),
+        ([source]) => parser.parse(source).svg
+    );
+    assert.equal(icons.length, links.length);
+    for (const [position, link] of links.entries()) {
+        assert.equal(attribute(link, 'title'), attribute(link, 'aria-label'));
+        const icon = link.querySelector('svg');
+        assert.equal(attribute(icon, 'aria-hidden'), 'true');
+        assert.equal(attribute(icon, 'focusable'), 'false');
+        const [url, id] = icons[position].use['@_href'].split('#');
+        const source = asset(url).toString('utf8');
+        const symbols = parser.parse(source).svg.symbol;
+        const symbol = symbols.find(symbol => symbol['@_id'] === id);
+        assert.ok(symbol, `Missing footer social mark: ${id}`);
+        const bounds = symbol['@_viewBox'].split(/\s+/).map(Number);
+        assert.equal(bounds.length, 4);
+        assert.ok(bounds.every(Number.isFinite) && bounds[2] > 0 && bounds[3] > 0);
+        assert.ok(symbol.path['@_d'], `Empty footer social mark: ${id}`);
+        assert.doesNotMatch(source, /(?:fill|stroke)=["']#/);
+    }
+});
+
+test('Parker footer signature provides light and dark lettering without recoloring the character', async () => {
+    const document = await parse('index.html');
+    const light = document.querySelector('footer .parker-light');
+    const dark = document.querySelector('footer .parker-dark');
+    for (const image of [light, dark]) {
+        assert.equal(attribute(image, 'alt'), 'Parker was here');
+        assert.equal(attribute(image, 'width'), '915');
+        assert.equal(attribute(image, 'height'), '244');
+        assert.equal(attribute(image, 'loading'), 'lazy');
+    }
+    const parser = new XMLParser({ ignoreAttributes: false });
+    const lightArt = parser.parse(asset(attribute(light, 'src')).toString('utf8')).svg;
+    const darkArt = parser.parse(asset(attribute(dark, 'src')).toString('utf8')).svg;
+    assert.deepEqual(darkArt.defs, lightArt.defs);
+    assert.deepEqual(darkArt.g.g, lightArt.g.g, 'Parker colors and shading must remain unchanged.');
+    assert.equal(darkArt.g.path['@_d'], lightArt.g.path['@_d']);
+    assert.match(lightArt.g.path['@_style'], /fill:#231f20/);
+    assert.match(darkArt.g.path['@_style'], /fill:#d1d8e4/);
+});
+
 test('decorative human images are responsive, lazy where appropriate and within browser budgets', async () => {
     const document = await parse('index.html');
     const images = document.querySelectorAll('.human-image');
