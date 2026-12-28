@@ -1,5 +1,5 @@
 {
-  "lastRetrieved": "2026-12-27T17:57:13.887Z",
+  "lastRetrieved": "2026-12-28T22:16:33.897Z",
   "events": [
     {
       "uid": "040000008200E00074C5B7101A82E008000000003C17D4E58F19DB010000000000000000100000008A2AD0F964EAA54BA7F6345153149FDA",
@@ -8,16 +8,10 @@
       "joinUrl": null,
       "startTime": "2025-12-30T16:00:00.000Z",
       "endTime": "2025-12-30T17:00:00.000Z",
-      "rrule": "FREQ=WEEKLY;BYDAY=TU;UNTIL=20271221T160000Z;WKST=SU",
+      "rrule": "FREQ=WEEKLY;BYDAY=TU;UNTIL=20271228T160000Z;WKST=SU",
       "exdate": [],
       "recurrenceId": null,
       "nextOccurrences": [
-        {
-          "date": "2026-12-22T16:00:00.000Z",
-          "status": "moved",
-          "summary": "Copilot, Microsoft 365 & Power Platform call (MS presenters) | Cancelled 🎄",
-          "recurrenceId": "20261222T080000"
-        },
         {
           "date": "2026-12-29T16:00:00.000Z",
           "status": "moved",
@@ -229,6 +223,10 @@
         {
           "date": "2027-12-21T16:00:00.000Z",
           "status": "scheduled"
+        },
+        {
+          "date": "2027-12-28T16:00:00.000Z",
+          "status": "scheduled"
         }
       ]
     },
@@ -386,12 +384,6 @@
       "exdate": [],
       "recurrenceId": null,
       "nextOccurrences": [
-        {
-          "date": "2026-12-24T15:00:00.000Z",
-          "status": "moved",
-          "summary": "Microsoft 365 & Power Platform Community Call (community demos) | Cancelled 🎄",
-          "recurrenceId": "20261224T070000"
-        },
         {
           "date": "2027-01-07T15:00:00.000Z",
           "status": "scheduled"
